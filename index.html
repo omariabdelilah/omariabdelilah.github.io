@@ -4,153 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdelilah Omari</title>
-<meta name="description" content="Abdelilah Omari, PhD researcher in AI and NLP at Sidi Mohamed Ben Abdellah University. LLMs for multilingual and low-resource text.">
+<meta name="description" content="Abdelilah Omari, PhD researcher in AI and NLP at Sidi Mohamed Ben Abdellah University. Large language models for multilingual and low-resource text.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1C2B4A;
-    --body: #39445A;
-    --muted: #667085;
-    --paper: #FAFBFC;
-    --line: #E3E7EE;
-    --accent: #0F7B6C;
-    --accent-soft: #E3F2EF;
-    --ghost: #C9D1DD;
+    --night: #13213C;
+    --night-2: #1B2D50;
+    --ink: #172238;
+    --body: #3E4A5F;
+    --muted: #6B768A;
+    --paper: #FFFFFF;
+    --wash: #F3F6F9;
+    --line: #E2E7EE;
+    --teal: #0E8A78;
+    --teal-ink: #0A6B5D;
+    --teal-soft: #E1F3EF;
+    --sand: #E9B872;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --ink: #E8EDF5;
-      --body: #C3CBD8;
-      --muted: #8D97A8;
-      --paper: #121A2B;
-      --line: #263248;
-      --accent: #4CC2AF;
-      --accent-soft: #17332F;
-      --ghost: #33405A;
+      --ink: #E9EEF6; --body: #C2CAD7; --muted: #8D98AA;
+      --paper: #0F182B; --wash: #152138; --line: #24324D;
+      --teal: #3FC1AC; --teal-ink: #6AD3C1; --teal-soft: #163530;
     }
   }
   :root[data-theme="dark"] {
-    --ink: #E8EDF5; --body: #C3CBD8; --muted: #8D97A8; --paper: #121A2B;
-    --line: #263248; --accent: #4CC2AF; --accent-soft: #17332F; --ghost: #33405A;
+    --ink: #E9EEF6; --body: #C2CAD7; --muted: #8D98AA;
+    --paper: #0F182B; --wash: #152138; --line: #24324D;
+    --teal: #3FC1AC; --teal-ink: #6AD3C1; --teal-soft: #163530;
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--body);
-    font: 400 17px/1.65 "IBM Plex Sans", system-ui, sans-serif;
+    margin: 0; background: var(--paper); color: var(--body);
+    font: 400 17px/1.65 "IBM Plex Sans", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--teal-ink); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { color: var(--ink); letter-spacing: -.015em; }
 
   /* Navigation */
-  header.top {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--paper) 92%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-  .brand { color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
-  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
-  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
-  nav a:hover { color: var(--ink); }
+  .nav { position: sticky; top: 0; z-index: 20; background: var(--night); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
+  .nav .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
+  .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { color: rgba(255,255,255,.72); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav ul a:hover { color: #fff; }
 
-  /* Hero: the same word in the six languages of the research */
-  .hero { padding: 72px 0 56px; }
-  .words {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px;
-    margin: 0 0 36px; padding: 0; list-style: none;
-    font-size: clamp(30px, 6vw, 52px); line-height: 1.15; font-weight: 600;
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: var(--night); color: #fff; padding: 76px 0 84px; }
+  .hero .pattern {
+    position: absolute; inset: 0; opacity: .07; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4'%3E%3Cpath d='M44 14 L52 36 L74 44 L52 52 L44 74 L36 52 L14 44 L36 36 Z'/%3E%3Crect x='29' y='29' width='30' height='30' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 88px 88px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
   }
-  .words li { color: var(--ghost); transition: color .6s ease; }
-  .words li[lang="ar"] { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif; }
-  .words li.on { color: var(--accent); }
-
-  .intro { display: grid; grid-template-columns: 112px 1fr; gap: 28px; align-items: start; }
-  .intro img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; background: var(--line); overflow: hidden; font-size: 0; color: transparent; }
-  h1 { color: var(--ink); font-size: 34px; line-height: 1.2; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; }
-  .role { margin: 0 0 14px; color: var(--ink); font-size: 18px; }
-  .lede { margin: 0; max-width: 60ch; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .links a {
-    display: inline-block; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
-    color: var(--ink); text-decoration: none; font-size: 15px; background: var(--paper);
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 260px; gap: 56px; align-items: center; }
+  .hero .place { color: var(--sand); font-weight: 500; font-size: 15px; margin: 0 0 14px; }
+  .hero h1 { color: #fff; font-size: clamp(38px, 6vw, 58px); line-height: 1.05; font-weight: 700; margin: 0 0 16px; }
+  .hero .role { font-size: 20px; line-height: 1.45; color: rgba(255,255,255,.9); margin: 0 0 18px; max-width: 34ch; }
+  .hero .lede { color: rgba(255,255,255,.72); margin: 0 0 30px; max-width: 54ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    text-decoration: none; border: 1px solid rgba(255,255,255,.25); color: #fff;
   }
-  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  .btn:hover { border-color: #fff; }
+  .btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn.primary:hover { background: #10a08b; border-color: #10a08b; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .portrait { justify-self: end; }
+  .portrait img {
+    display: block; width: 240px; height: 240px; border-radius: 50%; object-fit: cover;
+    background: var(--night-2); border: 6px solid var(--night-2); box-shadow: 0 0 0 2px var(--teal);
+    font-size: 0; color: transparent;
+  }
 
   /* Sections */
-  section.block { padding: 48px 0; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
-  h2 { color: var(--ink); font-size: 24px; font-weight: 600; margin: 0 0 20px; letter-spacing: -.005em; }
-  p { margin: 0 0 14px; max-width: 66ch; }
+  section.block { padding: 80px 0; scroll-margin-top: 62px; }
+  section.alt { background: var(--wash); }
+  .head { margin-bottom: 36px; }
+  .head h2 { font-size: 32px; line-height: 1.2; font-weight: 700; margin: 0 0 8px; }
+  .head p { margin: 0; color: var(--muted); max-width: 60ch; }
 
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-  .tags li { background: var(--accent-soft); color: var(--ink); padding: 4px 12px; border-radius: 6px; font-size: 15px; }
+  /* About */
+  .about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
+  .about p { margin: 0 0 16px; max-width: 62ch; }
+  .facts { margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+  .facts div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .facts div:first-child { padding-top: 0; }
+  .facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .facts dt { color: var(--muted); font-size: 14px; }
+  .facts dd { margin: 2px 0 0; color: var(--ink); font-weight: 500; }
+
+  /* News */
+  .news { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); }
+  .news li { position: relative; padding: 0 0 26px 18px; }
+  .news li:last-child { padding-bottom: 0; }
+  .news li::before {
+    content: ""; position: absolute; left: -30px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--wash); border: 3px solid var(--teal);
+  }
+  .news time { display: block; color: var(--teal-ink); font-weight: 600; font-size: 14px; }
+  .news span { color: var(--ink); }
+
+  /* Research */
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .project { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .project .icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal-ink); margin-bottom: 18px; }
+  .project .icon svg { width: 22px; height: 22px; }
+  .project h3 { font-size: 19px; line-height: 1.35; margin: 0 0 10px; font-weight: 600; }
+  .project p { margin: 0 0 18px; font-size: 15.5px; }
+  .project .figure { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+  .project .figure b { display: block; color: var(--ink); font-size: 24px; font-weight: 700; line-height: 1.2; }
+  .project .figure small { color: var(--muted); font-size: 14px; }
+  .project .more { margin-top: 14px; font-size: 15px; font-weight: 600; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; padding: 0; list-style: none; }
+  .topics li { border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 5px 13px; border-radius: 999px; font-size: 14.5px; }
 
   /* Publications */
-  .pubs { list-style: none; margin: 0; padding: 0; }
-  .pubs li { padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .pubs li:first-child { padding-top: 0; }
-  .pubs li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .pubs .title { color: var(--ink); font-weight: 500; font-size: 17.5px; line-height: 1.45; margin: 0 0 6px; }
-  .pubs .meta { color: var(--muted); font-size: 15px; margin: 0; }
-  .pubs .meta b { color: var(--body); font-weight: 600; }
-  .status { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; font-size: 13px; }
+  .pubs { display: grid; gap: 16px; }
+  .pub { display: grid; grid-template-columns: 76px 1fr; gap: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .pub .year { color: var(--teal-ink); font-weight: 700; font-size: 22px; line-height: 1.2; }
+  .pub h3 { font-size: 18px; line-height: 1.45; margin: 0 0 8px; font-weight: 600; }
+  .pub .by { margin: 0 0 4px; font-size: 15.5px; }
+  .pub .by b { color: var(--ink); }
+  .pub .venue { margin: 0; color: var(--muted); font-size: 15px; }
+  .pub .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+  .badge { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: var(--teal-soft); color: var(--teal-ink); }
+  .pub .row a { font-size: 15px; font-weight: 600; }
 
-  /* Code */
-  .repos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
-  .repo { padding: 18px; border: 1px solid var(--line); border-radius: 10px; }
-  .repo a { font-weight: 600; text-decoration: none; }
-  .repo p { margin: 6px 0 0; font-size: 15.5px; }
+  /* Teaching and education */
+  .cv { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .cv h3 { font-size: 20px; margin: 0 0 18px; font-weight: 600; }
+  .entries { list-style: none; margin: 0; padding: 0; }
+  .entries li { padding: 16px 0; border-top: 1px solid var(--line); }
+  .entries .when { color: var(--teal-ink); font-size: 14px; font-weight: 600; }
+  .entries .what { display: block; color: var(--ink); font-weight: 600; margin-top: 2px; }
+  .entries .where { display: block; font-size: 15.5px; }
+  .courses { margin-top: 22px; padding: 20px 22px; border-radius: 12px; background: var(--teal-soft); color: var(--ink); font-size: 15.5px; }
+  .courses b { display: block; margin-bottom: 4px; }
 
-  /* Timeline (a real sequence: dates) */
-  .timeline { list-style: none; margin: 0; padding: 0; }
-  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 12px 0; }
-  .timeline .when { color: var(--muted); font-size: 15px; padding-top: 2px; }
-  .timeline .what { color: var(--ink); font-weight: 500; }
-  .timeline .where { display: block; color: var(--body); font-weight: 400; font-size: 15.5px; }
+  /* Contact */
+  .contact { text-align: center; }
+  .contact h2 { font-size: 32px; margin: 0 0 10px; }
+  .contact p { margin: 0 0 26px; color: var(--muted); }
+  .contact .btn.primary { font-size: 17px; padding: 13px 24px; }
+  .contact .socials { display: flex; justify-content: center; gap: 22px; margin-top: 26px; }
+  .contact .socials a { color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; }
+  .contact .socials a:hover { color: var(--teal-ink); }
 
-  #news .what { font-weight: 400; color: var(--body); }
-  .mail { font-size: 19px; font-weight: 500; margin-bottom: 10px; }
-  .addr { color: var(--muted); font-size: 15.5px; }
+  footer { background: var(--night); color: rgba(255,255,255,.6); font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
-  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
-
-  @media (max-width: 640px) {
+  /* Responsive */
+  @media (max-width: 900px) {
+    .projects { grid-template-columns: 1fr; }
+    .about, .cv { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 720px) {
     body { font-size: 16px; }
     .wrap { padding: 0 16px; }
-    nav ul { gap: 14px; }
-    nav li.opt { display: none; }
-    .brand { display: none; }
-    header.top .wrap { justify-content: flex-end; }
-    .hero { padding: 44px 0 40px; }
-    .intro { grid-template-columns: 1fr; gap: 18px; }
-    .intro img { width: 88px; height: 88px; }
-    h1 { font-size: 28px; }
-    .repos { grid-template-columns: 1fr; }
-    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    .nav .brand { display: none; }
+    .nav .wrap { justify-content: center; }
+    .nav ul { gap: 18px; }
+    .nav li.opt { display: none; }
+    .hero { padding: 44px 0 56px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 24px; }
+    .portrait { justify-self: start; order: -1; }
+    .portrait img { width: 124px; height: 124px; border-width: 4px; }
+    .hero .role { font-size: 18px; }
+    section.block { padding: 56px 0; }
+    .head h2, .contact h2 { font-size: 26px; }
+    .pub { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
+    .project { padding: 22px; }
+    .contact .btn.primary { font-size: 15px; padding: 12px 18px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .words li { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="nav">
   <div class="wrap">
-    <a class="brand" href="#">Abdelilah Omari</a>
+    <a class="brand" href="#top">Abdelilah Omari</a>
     <nav aria-label="Sections">
       <ul>
+        <li class="opt"><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
         <li class="opt"><a href="#teaching">Teaching</a></li>
@@ -160,133 +207,176 @@
   </div>
 </header>
 
-<main class="wrap">
+<main id="top">
 
   <section class="hero" aria-labelledby="name">
-    <ul class="words" aria-label="The word text in the languages I work with">
-      <li lang="ar" title="Arabic and Darija">نص</li>
-      <li lang="fr" title="French">texte</li>
-      <li lang="en" title="English">text</li>
-      <li lang="es" title="Spanish">texto</li>
-      <li lang="it" title="Italian">testo</li>
-    </ul>
-
-    <div class="intro">
-      <img src="https://github.com/omariabdelilah.png?size=240" alt="Portrait of Abdelilah Omari" width="112" height="112">
+    <div class="pattern" aria-hidden="true"></div>
+    <div class="wrap">
       <div>
+        <p class="place">Fez, Morocco</p>
         <h1 id="name">Abdelilah Omari</h1>
         <p class="role">PhD researcher in Artificial Intelligence and Natural Language Processing</p>
-        <p class="lede">I use large language models to read what people write in many languages, and to turn reviews, headlines, and posts into social and economic insight. I work at the L3IA Laboratory, Sidi Mohamed Ben Abdellah University in Fez, and I have taught mathematics in Moroccan public schools since 2018.</p>
-        <div class="links">
-          <a href="https://orcid.org/0009-0006-2563-8264">ORCID</a>
-          <a href="https://github.com/omariabdelilah">GitHub</a>
-          <a href="https://www.linkedin.com/in/abdelilah-omari-ba6289149">LinkedIn</a>
-          <a href="mailto:abdelilah.omari@usmba.ac.ma">Email</a>
+        <p class="lede">I use large language models to understand what people write in Arabic, Darija, French, and other languages, and to turn reviews, news, and posts into social and economic insight.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:abdelilah.omari@usmba.ac.ma">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email me
+          </a>
+          <a class="btn" href="https://github.com/omariabdelilah">GitHub</a>
+          <a class="btn" href="https://orcid.org/0009-0006-2563-8264">ORCID</a>
+          <a class="btn" href="https://www.linkedin.com/in/abdelilah-omari-ba6289149">LinkedIn</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="https://github.com/omariabdelilah.png?size=480" alt="Portrait of Abdelilah Omari" width="240" height="240">
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="h-about">
+    <div class="wrap">
+      <div class="head"><h2 id="h-about">About</h2></div>
+      <div class="about">
+        <div>
+          <p>I am a PhD researcher at the L3IA Laboratory, Faculty of Sciences Dhar El Mahraz, Sidi Mohamed Ben Abdellah University. My research asks how well large language models can read multilingual, low-resource text: the mix of Darija, French, and Arabic that Moroccans actually write online.</p>
+          <p>I have also taught mathematics in Moroccan public schools since 2018, and I hold a Master's degree in Applied Mathematics. That background shapes how I work: careful with numbers, and focused on explaining results clearly.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Position</dt><dd>PhD researcher, since 2025</dd></div>
+          <div><dt>Laboratory</dt><dd>L3IA, Sidi Mohamed Ben Abdellah University</dd></div>
+          <div><dt>Languages studied</dt><dd>Arabic, Darija, French, English, Spanish, Italian</dd></div>
+          <div><dt>Teaching</dt><dd>Mathematics teacher since 2018</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="news" aria-labelledby="h-news">
+    <div class="wrap">
+      <div class="head"><h2 id="h-news">News</h2></div>
+      <ul class="news">
+        <li><time>October 2026</time><span>Presented our paper on Moroccan banking app reviews at ICDTA 2026.</span></li>
+        <li><time>2026</time><span>Paper on international media coverage of Morocco accepted at ISIoT 2026, to appear in Springer LNNS.</span></li>
+        <li><time>October 2025</time><span>Started my PhD at the L3IA Laboratory, Sidi Mohamed Ben Abdellah University.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="research" aria-labelledby="h-research">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="h-research">Research</h2>
+        <p>Three applications of large language models to real Moroccan text.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+          <h3>Banking app reviews</h3>
+          <p>An LLM framework that reads multilingual reviews of five Moroccan banking apps and extracts sentiment, trust, risk, and economic signals.</p>
+          <div class="figure"><b>35,470 reviews</b><small>81.2% accuracy, weighted F1 of 0.82</small></div>
+          <a class="more" href="#publications">See the paper</a>
+        </article>
+        <article class="project">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>Morocco in the world's news</h3>
+          <p>A zero-shot annotation pipeline that tracks how international media frame Morocco, across French, English, Spanish, and Italian headlines.</p>
+          <div class="figure"><b>34,066 headlines</b><small>GDELT 2.0, 2017 to 2025</small></div>
+          <a class="more" href="https://doi.org/10.1007/978-3-032-39973-1_38">See the paper</a>
+        </article>
+        <article class="project">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <h3>Tourism in Marrakech</h3>
+          <p>A zero-shot LLM pipeline that analyzes tourism reviews of Marrakech along several dimensions in a single inference.</p>
+          <div class="figure"><b>Open code and data</b><small>Python, Jupyter</small></div>
+          <a class="more" href="https://github.com/omariabdelilah/marrakech-tourism-llm">View on GitHub</a>
+        </article>
+      </div>
+      <ul class="topics" aria-label="Research topics">
+        <li>Large language models</li>
+        <li>Arabic and Darija NLP</li>
+        <li>Low-resource NLP</li>
+        <li>Sentiment analysis</li>
+        <li>Media framing</li>
+        <li>Computational social science</li>
+        <li>Retrieval-augmented generation</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt" id="publications" aria-labelledby="h-pubs">
+    <div class="wrap">
+      <div class="head"><h2 id="h-pubs">Publications</h2></div>
+      <div class="pubs">
+        <article class="pub">
+          <div class="year">2026</div>
+          <div>
+            <h3>Multilingual Media Framing and Sentiment Dynamics in International Coverage of Morocco: A GDELT-Based LLM Annotation Approach</h3>
+            <p class="by"><b>A. Omari</b>, I. Satauri</p>
+            <p class="venue">ISIoT 2026, Springer Lecture Notes in Networks and Systems, vol. 2238</p>
+            <div class="row"><span class="badge">Conference paper, in press</span><a href="https://doi.org/10.1007/978-3-032-39973-1_38">DOI</a></div>
+          </div>
+        </article>
+        <article class="pub">
+          <div class="year">2026</div>
+          <div>
+            <h3>From User Reviews to Socioeconomic Signals: LLM-Based Multilingual Analysis of Moroccan Banking Applications</h3>
+            <p class="by"><b>A. Omari</b>, I. Satauri</p>
+            <p class="venue">6th International Conference on Digital Technologies and Applications (ICDTA 2026)</p>
+            <div class="row"><span class="badge">Conference paper, to appear</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="teaching" aria-labelledby="h-teaching">
+    <div class="wrap">
+      <div class="head"><h2 id="h-teaching">Teaching and education</h2></div>
+      <div class="cv">
+        <div>
+          <h3>Experience</h3>
+          <ul class="entries">
+            <li><span class="when">2025 to now</span><span class="what">PhD researcher</span><span class="where">L3IA Laboratory, Sidi Mohamed Ben Abdellah University, Fez</span></li>
+            <li><span class="when">2018 to now</span><span class="what">Mathematics teacher</span><span class="where">Ministry of National Education, Preschool and Sports, Tangier</span></li>
+          </ul>
+          <div class="courses"><b>Courses I can teach</b>Analysis, linear algebra, probability and statistics, and introductions to Python, machine learning, and NLP.</div>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul class="entries">
+            <li><span class="when">2025 to now</span><span class="what">PhD in Computer Science, AI and NLP</span><span class="where">Faculty of Sciences Dhar El Mahraz, Sidi Mohamed Ben Abdellah University</span></li>
+            <li><span class="when">2016 to 2019</span><span class="what">Master's in Applied Mathematics</span><span class="where">Polydisciplinary Faculty of Larache, Abdelmalek Essaâdi University</span></li>
+            <li><span class="when">2013 to 2016</span><span class="what">Bachelor's in Mathematics</span><span class="where">Faculty of Sciences and Techniques of Errachidia, Moulay Ismail University</span></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="news" aria-labelledby="h-news">
-    <h2 id="h-news">News</h2>
-    <ul class="timeline">
-      <li><span class="when">October 2026</span><span class="what">Presented our paper on Moroccan banking app reviews at ICDTA 2026.</span></li>
-      <li><span class="when">2026</span><span class="what">Paper on international media coverage of Morocco accepted at ISIoT 2026, to appear in Springer LNNS.</span></li>
-      <li><span class="when">October 2025</span><span class="what">Started my PhD at the L3IA Laboratory, Sidi Mohamed Ben Abdellah University.</span></li>
-    </ul>
-  </section>
-
-  <section class="block" id="research" aria-labelledby="h-research">
-    <h2 id="h-research">Research</h2>
-    <p>Most text on Moroccan apps, news sites, and social networks mixes languages. A single review can move between Darija, French, and Arabic in one sentence, and standard NLP tools built for one well-resourced language struggle with it. My doctoral work tests how far large language models can go on this kind of multilingual, low-resource text, without task-specific training.</p>
-    <p>So far I have applied this to mobile banking reviews, international news coverage of Morocco, and tourism reviews of Marrakech.</p>
-    <ul class="tags">
-      <li>Large language models</li>
-      <li>Arabic and Darija NLP</li>
-      <li>Multilingual and low-resource NLP</li>
-      <li>Sentiment analysis</li>
-      <li>Media framing</li>
-      <li>Computational social science</li>
-      <li>Retrieval-augmented generation</li>
-    </ul>
-
-    <div class="repos" style="margin-top:28px">
-      <div class="repo">
-        <a href="https://github.com/omariabdelilah/marrakech-tourism-llm">marrakech-tourism-llm</a>
-        <p>A zero-shot LLM pipeline that analyzes tourism reviews of Marrakech along several dimensions in a single inference. Data and code.</p>
-      </div>
-      <div class="repo">
-        <a href="https://github.com/omariabdelilah/IAI-replication">IAI-replication</a>
-        <p>Replication data and code for the Inclusive Adoption Index.</p>
+  <section class="block alt contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">Get in touch</h2>
+      <p>Feel free to reach out.</p>
+      <a class="btn primary" href="mailto:abdelilah.omari@usmba.ac.ma">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        abdelilah.omari@usmba.ac.ma
+      </a>
+      <div class="socials">
+        <a href="https://github.com/omariabdelilah">GitHub</a>
+        <a href="https://orcid.org/0009-0006-2563-8264">ORCID</a>
+        <a href="https://www.linkedin.com/in/abdelilah-omari-ba6289149">LinkedIn</a>
       </div>
     </div>
-  </section>
-
-  <section class="block" id="publications" aria-labelledby="h-pubs">
-    <h2 id="h-pubs">Publications</h2>
-    <ul class="pubs">
-      <li>
-        <p class="title">Multilingual Media Framing and Sentiment Dynamics in International Coverage of Morocco: A GDELT-Based LLM Annotation Approach</p>
-        <p class="meta"><b>A. Omari</b>, I. Satauri. ISIoT 2026, Springer Lecture Notes in Networks and Systems, vol. 2238. <a href="https://doi.org/10.1007/978-3-032-39973-1_38">DOI</a> <span class="status">In press</span></p>
-      </li>
-      <li>
-        <p class="title">From User Reviews to Socioeconomic Signals: LLM-Based Multilingual Analysis of Moroccan Banking Applications</p>
-        <p class="meta"><b>A. Omari</b>, I. Satauri. 6th International Conference on Digital Technologies and Applications (ICDTA 2026). <span class="status">To appear</span></p>
-      </li>
-    </ul>
-  </section>
-
-  <section class="block" id="teaching" aria-labelledby="h-teaching">
-    <h2 id="h-teaching">Teaching and education</h2>
-    <ul class="timeline">
-      <li>
-        <span class="when">2025 to now</span>
-        <span class="what">PhD in Computer Science, AI and NLP<span class="where">L3IA Laboratory, Faculty of Sciences Dhar El Mahraz, Sidi Mohamed Ben Abdellah University, Fez</span></span>
-      </li>
-      <li>
-        <span class="when">2018 to now</span>
-        <span class="what">Mathematics teacher<span class="where">Ministry of National Education, Preschool and Sports, Tangier</span></span>
-      </li>
-      <li>
-        <span class="when">2016 to 2019</span>
-        <span class="what">Master's degree in Applied Mathematics<span class="where">Polydisciplinary Faculty of Larache, Abdelmalek Essaâdi University</span></span>
-      </li>
-      <li>
-        <span class="when">2013 to 2016</span>
-        <span class="what">Bachelor's degree in Mathematics<span class="where">Faculty of Sciences and Techniques of Errachidia, Moulay Ismail University</span></span>
-      </li>
-    </ul>
-    <p style="margin-top:18px">I can teach mathematics (analysis, linear algebra, probability and statistics) and introductory courses in Python, machine learning, and NLP.</p>
-  </section>
-
-  <section class="block" id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">Contact</h2>
-    <p>Feel free to get in touch.</p>
-    <p class="mail"><a href="mailto:abdelilah.omari@usmba.ac.ma">abdelilah.omari@usmba.ac.ma</a></p>
-    <p class="addr">L3IA Laboratory, Faculty of Sciences Dhar El Mahraz<br>Sidi Mohamed Ben Abdellah University, Fez, Morocco</p>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">Abdelilah Omari. Last updated October 2026.</div>
+  <div class="wrap">
+    <span>© 2026 Abdelilah Omari</span>
+    <span>Last updated October 2026</span>
+  </div>
 </footer>
 
-<script>
-  (function () {
-    var items = document.querySelectorAll('.words li');
-    var i = 0;
-    items[0].classList.add('on');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    // One slow pass through the languages, then back to Arabic and stop.
-    var timer = setInterval(function () {
-      items[i].classList.remove('on');
-      i = (i + 1) % items.length;
-      items[i].classList.add('on');
-      if (i === 0) clearInterval(timer);
-    }, 1600);
-  })();
-</script>
 </body>
 </html>
