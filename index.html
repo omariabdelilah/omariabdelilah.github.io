@@ -74,8 +74,6 @@
   .words li { color: var(--ghost); transition: color .6s ease; }
   .words li[lang="ar"] { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif; }
   .words li.on { color: var(--accent); }
-  .words small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: .01em; margin-top: 2px; opacity: 0; transition: opacity .6s ease; }
-  .words li.on small { opacity: 1; }
 
   .intro { display: grid; grid-template-columns: 112px 1fr; gap: 28px; align-items: start; }
   .intro img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; background: var(--line); overflow: hidden; font-size: 0; color: transparent; }
@@ -120,6 +118,10 @@
   .timeline .what { color: var(--ink); font-weight: 500; }
   .timeline .where { display: block; color: var(--body); font-weight: 400; font-size: 15.5px; }
 
+  #news .what { font-weight: 400; color: var(--body); }
+  .mail { font-size: 19px; font-weight: 500; margin-bottom: 10px; }
+  .addr { color: var(--muted); font-size: 15.5px; }
+
   footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
 
   @media (max-width: 640px) {
@@ -138,7 +140,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .words li, .words small { transition: none; }
+    .words li { transition: none; }
   }
 </style>
 </head>
@@ -162,11 +164,11 @@
 
   <section class="hero" aria-labelledby="name">
     <ul class="words" aria-label="The word text in the languages I work with">
-      <li lang="ar">نص<small>Arabic and Darija</small></li>
-      <li lang="fr">texte<small>French</small></li>
-      <li lang="en">text<small>English</small></li>
-      <li lang="es">texto<small>Spanish</small></li>
-      <li lang="it">testo<small>Italian</small></li>
+      <li lang="ar" title="Arabic and Darija">نص</li>
+      <li lang="fr" title="French">texte</li>
+      <li lang="en" title="English">text</li>
+      <li lang="es" title="Spanish">texto</li>
+      <li lang="it" title="Italian">testo</li>
     </ul>
 
     <div class="intro">
@@ -183,6 +185,15 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="block" id="news" aria-labelledby="h-news">
+    <h2 id="h-news">News</h2>
+    <ul class="timeline">
+      <li><span class="when">October 2026</span><span class="what">Presented our paper on Moroccan banking app reviews at ICDTA 2026.</span></li>
+      <li><span class="when">2026</span><span class="what">Paper on international media coverage of Morocco accepted at ISIoT 2026, to appear in Springer LNNS.</span></li>
+      <li><span class="when">October 2025</span><span class="what">Started my PhD at the L3IA Laboratory, Sidi Mohamed Ben Abdellah University.</span></li>
+    </ul>
   </section>
 
   <section class="block" id="research" aria-labelledby="h-research">
@@ -250,27 +261,31 @@
 
   <section class="block" id="contact" aria-labelledby="h-contact">
     <h2 id="h-contact">Contact</h2>
-    <p>I am open to research collaborations on Arabic and Darija NLP, and to university teaching. The best way to reach me is by email at <a href="mailto:abdelilah.omari@usmba.ac.ma">abdelilah.omari@usmba.ac.ma</a>.</p>
+    <p>Feel free to get in touch.</p>
+    <p class="mail"><a href="mailto:abdelilah.omari@usmba.ac.ma">abdelilah.omari@usmba.ac.ma</a></p>
+    <p class="addr">L3IA Laboratory, Faculty of Sciences Dhar El Mahraz<br>Sidi Mohamed Ben Abdellah University, Fez, Morocco</p>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">Abdelilah Omari, Fez, Morocco. Last updated October 2026.</div>
+  <div class="wrap">Abdelilah Omari. Last updated October 2026.</div>
 </footer>
 
 <script>
   (function () {
     var items = document.querySelectorAll('.words li');
     var i = 0;
-    items[i].classList.add('on');
+    items[0].classList.add('on');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
-    setInterval(function () {
+    // One slow pass through the languages, then back to Arabic and stop.
+    var timer = setInterval(function () {
       items[i].classList.remove('on');
       i = (i + 1) % items.length;
       items[i].classList.add('on');
-    }, 2200);
+      if (i === 0) clearInterval(timer);
+    }, 1600);
   })();
 </script>
 </body>
