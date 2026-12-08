@@ -133,6 +133,7 @@
   .project h3 { font-size: 25px; line-height: 1.3; margin: 0 0 10px; }
   .project p { margin: 0 0 14px; max-width: 58ch; }
   .project .more { font-size: 15.5px; font-weight: 600; }
+  .project .links { display: flex; flex-wrap: wrap; gap: 20px; }
   .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; padding: 0; list-style: none; }
   .topics li { background: var(--wash); color: var(--ink); padding: 6px 14px; border-radius: 999px; font-size: 14.5px; }
 
@@ -147,6 +148,7 @@
   .pub .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
   .badge { font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
   .badge.press { background: var(--da-soft); color: var(--da); }
+  .badge.journal { background: var(--fr-soft); color: var(--fr); }
   .badge.soon { background: var(--ar-soft); color: var(--ar); }
   .pub .row a { font-size: 15px; font-weight: 600; }
 
@@ -284,6 +286,7 @@
     <div class="wrap">
       <div class="head"><h2 id="h-news">News</h2></div>
       <ul class="news">
+        <li><time>December 2026</time><span>Journal article on LLM-based analysis of tourism reviews accepted in Discover Artificial Intelligence (Springer Nature).</span></li>
         <li><time>October 2026</time><span>Presented our paper on Moroccan banking app reviews at ICDTA 2026.</span></li>
         <li><time>2026</time><span>Paper on international media coverage of Morocco accepted at ISIoT 2026, to appear in Springer LNNS.</span></li>
         <li><time>October 2025</time><span>Started my PhD at the L3IA Laboratory, Sidi Mohamed Ben Abdellah University.</span></li>
@@ -295,7 +298,7 @@
     <div class="wrap">
       <div class="head">
         <h2 id="h-research">Research</h2>
-        <p>Three applications of large language models to real Moroccan text.</p>
+        <p>Three applications of large language models to real Moroccan text, each published or in press.</p>
       </div>
       <div class="projects">
         <article class="project">
@@ -318,8 +321,8 @@
           <div class="figure"><b>Open code and data</b><small>Python, Jupyter</small></div>
           <div>
             <h3>Tourism in Marrakech</h3>
-            <p>A zero-shot LLM pipeline that analyzes tourism reviews of Marrakech along several dimensions in a single inference.</p>
-            <a class="more" href="https://github.com/omariabdelilah/marrakech-tourism-llm">View on GitHub</a>
+            <p>A training-free LLM framework that analyzes tourism reviews of Marrakech along several dimensions in a single inference, validated dimension by dimension with Gemini 2.5 Flash.</p>
+            <div class="links"><a class="more" href="https://doi.org/10.1007/s44163-026-02999-y">See the paper</a><a class="more" href="https://github.com/omariabdelilah/marrakech-tourism-llm">View on GitHub</a></div>
           </div>
         </article>
       </div>
@@ -339,6 +342,15 @@
     <div class="wrap">
       <div class="head"><h2 id="h-pubs">Publications</h2></div>
       <div class="pubs">
+        <article class="pub">
+          <div class="year">2026</div>
+          <div>
+            <h3>A Training-Free Large Language Model Framework for Multidimensional Analysis of Tourism Reviews: A Dimension-by-Dimension Validation of Gemini 2.5 Flash</h3>
+            <p class="by"><b>A. Omari</b>, I. Satauri</p>
+            <p class="venue">Discover Artificial Intelligence, Springer Nature</p>
+            <div class="row"><span class="badge journal">Journal article, in press</span><a href="https://doi.org/10.1007/s44163-026-02999-y">DOI</a></div>
+          </div>
+        </article>
         <article class="pub">
           <div class="year">2026</div>
           <div>
