@@ -7,187 +7,202 @@
 <meta name="description" content="Abdelilah Omari, PhD researcher in AI and NLP at Sidi Mohamed Ben Abdellah University. Large language models for multilingual and low-resource text.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --night: #13213C;
-    --night-2: #1B2D50;
-    --ink: #172238;
-    --body: #3E4A5F;
-    --muted: #6B768A;
+    --fez: #1F3C88;        /* Fez cobalt */
+    --fez-deep: #142A63;
+    --saffron: #D99A1E;
+    --mint: #1E7A64;       /* zellige green */
+    --rose: #B4475A;
+    --ink: #151A24;
+    --body: #3A4252;
+    --muted: #6A7283;
     --paper: #FFFFFF;
-    --wash: #F3F6F9;
-    --line: #E2E7EE;
-    --teal: #0E8A78;
-    --teal-ink: #0A6B5D;
-    --teal-soft: #E1F3EF;
-    --sand: #E9B872;
+    --wash: #F2F5FA;
+    --line: #DFE4EC;
+    --fr: #1F3C88; --fr-soft: #E3E9F7;
+    --da: #1E7A64; --da-soft: #DDF1EA;
+    --ar: #9A5A0C; --ar-soft: #FBEFD9;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ink: #E9EEF6; --body: #C2CAD7; --muted: #8D98AA;
-      --paper: #0F182B; --wash: #152138; --line: #24324D;
-      --teal: #3FC1AC; --teal-ink: #6AD3C1; --teal-soft: #163530;
+    :root {
+      --ink: #EEF1F7; --body: #C3CAD7; --muted: #8E97A8;
+      --paper: #0E1424; --wash: #131B2F; --line: #26314A;
+      --fr: #9DB4F2; --fr-soft: #1C2A50;
+      --da: #6FD1B6; --da-soft: #123A31;
+      --ar: #F0BE69; --ar-soft: #3A2B12;
     }
-  }
-  :root[data-theme="dark"] {
-    --ink: #E9EEF6; --body: #C2CAD7; --muted: #8D98AA;
-    --paper: #0F182B; --wash: #152138; --line: #24324D;
-    --teal: #3FC1AC; --teal-ink: #6AD3C1; --teal-soft: #163530;
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--paper); color: var(--body);
-    font: 400 17px/1.65 "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    font: 400 17px/1.65 "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--teal-ink); text-underline-offset: 3px; }
-  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  h1, h2, h3 { color: var(--ink); letter-spacing: -.015em; }
+  a { color: var(--fr); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { color: var(--ink); font-family: "Spectral", Georgia, serif; font-weight: 600; letter-spacing: -.01em; }
+  .ar { font-family: "Noto Naskh Arabic", serif; }
 
   /* Navigation */
-  .nav { position: sticky; top: 0; z-index: 20; background: var(--night); border-bottom: 1px solid rgba(255,255,255,.08); }
-  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
-  .nav .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
-  .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { color: rgba(255,255,255,.72); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--fez-deep) 94%, transparent); backdrop-filter: blur(8px); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .nav .brand { color: #fff; font-family: "Spectral", serif; font-weight: 600; text-decoration: none; font-size: 19px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { color: rgba(255,255,255,.75); text-decoration: none; font-size: 15px; font-weight: 500; }
   .nav ul a:hover { color: #fff; }
 
   /* Hero */
-  .hero { position: relative; overflow: hidden; background: var(--night); color: #fff; padding: 76px 0 84px; }
-  .hero .pattern {
-    position: absolute; inset: 0; opacity: .07; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4'%3E%3Cpath d='M44 14 L52 36 L74 44 L52 52 L44 74 L36 52 L14 44 L36 36 Z'/%3E%3Crect x='29' y='29' width='30' height='30' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='6'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 88px 88px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
-            mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
-  }
-  .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 260px; gap: 56px; align-items: center; }
-  .hero .place { color: var(--sand); font-weight: 500; font-size: 15px; margin: 0 0 14px; }
-  .hero h1 { color: #fff; font-size: clamp(38px, 6vw, 58px); line-height: 1.05; font-weight: 700; margin: 0 0 16px; }
-  .hero .role { font-size: 20px; line-height: 1.45; color: rgba(255,255,255,.9); margin: 0 0 18px; max-width: 34ch; }
-  .hero .lede { color: rgba(255,255,255,.72); margin: 0 0 30px; max-width: 54ch; }
+  .hero { background: var(--fez); color: #fff; padding: 72px 0 64px; position: relative; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .who { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+  .who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--saffron); background: var(--fez-deep); font-size: 0; }
+  .who span { color: rgba(255,255,255,.8); font-size: 15px; line-height: 1.4; }
+  .hero h1 { color: #fff; font-size: clamp(44px, 6.4vw, 72px); line-height: 1; font-weight: 700; margin: 0 0 20px; letter-spacing: -.02em; }
+  .hero .role { font-size: 20px; line-height: 1.5; color: rgba(255,255,255,.92); margin: 0 0 30px; max-width: 30ch; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 18px; border-radius: 8px; font-size: 15px; font-weight: 600;
-    text-decoration: none; border: 1px solid rgba(255,255,255,.25); color: #fff;
+    padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600;
+    text-decoration: none; border: 1px solid rgba(255,255,255,.35); color: #fff;
   }
-  .btn:hover { border-color: #fff; }
-  .btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
-  .btn.primary:hover { background: #10a08b; border-color: #10a08b; }
+  .btn:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+  .btn.primary { background: var(--saffron); border-color: var(--saffron); color: #1A1408; }
+  .btn.primary:hover { background: #E8AB33; border-color: #E8AB33; }
   .btn svg { width: 16px; height: 16px; flex: none; }
-  .portrait { justify-self: end; }
-  .portrait img {
-    display: block; width: 240px; height: 240px; border-radius: 50%; object-fit: cover;
-    background: var(--night-2); border: 6px solid var(--night-2); box-shadow: 0 0 0 2px var(--teal);
-    font-size: 0; color: transparent;
-  }
+
+  /* The sample: the memorable element */
+  .sample { margin: 0; background: #fff; color: #151A24; border-radius: 18px; padding: 28px 28px 22px; box-shadow: 0 24px 60px -24px rgba(5,14,40,.55); }
+  .sample .cap { margin: 0 0 16px; font-size: 14px; color: #6A7283; }
+  .text { font-size: 25px; line-height: 2.1; margin: 0 0 20px; }
+  .tok { padding: 2px 7px; border-radius: 6px; border-bottom: 3px solid; white-space: nowrap;
+         opacity: 0; animation: tok .45s ease-out forwards; }
+  .tok.fr { background: #E3E9F7; border-color: #1F3C88; }
+  .tok.da { background: #DDF1EA; border-color: #1E7A64; }
+  .tok.ar { background: #FBEFD9; border-color: #B97A16; font-family: "Noto Naskh Arabic", serif; font-size: 24px; }
+  .tok:nth-child(1){animation-delay:.15s}.tok:nth-child(2){animation-delay:.3s}.tok:nth-child(3){animation-delay:.45s}
+  .tok:nth-child(4){animation-delay:.6s}.tok:nth-child(5){animation-delay:.75s}.tok:nth-child(6){animation-delay:.9s}
+  @keyframes tok { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; color: #3A4252; }
+  .legend li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+  .legend .fr::before { background: #1F3C88; } .legend .da::before { background: #1E7A64; } .legend .ar::before { background: #B97A16; }
+  .reading { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; padding-top: 16px; border-top: 1px dashed #DFE4EC; font-size: 15px; }
+  .reading dt { color: #6A7283; }
+  .reading dd { margin: 0; color: #151A24; font-weight: 600; }
+
+  /* Zellige band */
+  .band { height: 26px; background-color: var(--fez-deep);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='26' viewBox='0 0 52 26'%3E%3Cpath d='M13 1 L16.5 9.5 L25 13 L16.5 16.5 L13 25 L9.5 16.5 L1 13 L9.5 9.5 Z' fill='%23D99A1E'/%3E%3Cpath d='M39 5 L47 13 L39 21 L31 13 Z' fill='%231E7A64'/%3E%3Ccircle cx='13' cy='13' r='2.5' fill='%23142A63'/%3E%3C/svg%3E");
+    background-size: 52px 26px; }
 
   /* Sections */
-  section.block { padding: 80px 0; scroll-margin-top: 62px; }
+  section.block { padding: 88px 0; scroll-margin-top: 60px; }
   section.alt { background: var(--wash); }
-  .head { margin-bottom: 36px; }
-  .head h2 { font-size: 32px; line-height: 1.2; font-weight: 700; margin: 0 0 8px; }
+  .head { margin-bottom: 40px; }
+  .head h2 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
   .head p { margin: 0; color: var(--muted); max-width: 60ch; }
 
   /* About */
-  .about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
-  .about p { margin: 0 0 16px; max-width: 62ch; }
-  .facts { margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
-  .facts div { padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .facts div:first-child { padding-top: 0; }
-  .facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: start; }
+  .about p { margin: 0 0 18px; max-width: 62ch; }
+  .about p:first-child { font-size: 20px; line-height: 1.6; color: var(--ink); }
+  .facts { margin: 0; padding: 4px 0 4px 24px; border-left: 3px solid var(--saffron); }
+  .facts div { padding: 10px 0; }
   .facts dt { color: var(--muted); font-size: 14px; }
-  .facts dd { margin: 2px 0 0; color: var(--ink); font-weight: 500; }
+  .facts dd { margin: 2px 0 0; color: var(--ink); font-weight: 600; }
 
-  /* News */
-  .news { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); }
-  .news li { position: relative; padding: 0 0 26px 18px; }
-  .news li:last-child { padding-bottom: 0; }
-  .news li::before {
-    content: ""; position: absolute; left: -30px; top: 6px;
-    width: 12px; height: 12px; border-radius: 50%; background: var(--wash); border: 3px solid var(--teal);
-  }
-  .news time { display: block; color: var(--teal-ink); font-weight: 600; font-size: 14px; }
-  .news span { color: var(--ink); }
+  /* News: a real timeline */
+  .news { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .news li { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .news li:last-child { border-bottom: 1px solid var(--line); }
+  .news time { color: var(--mint); font-weight: 600; font-size: 15px; }
+  @media (prefers-color-scheme: dark) { .news time { color: var(--da); } }
+  .news span { color: var(--ink); font-size: 17.5px; }
 
-  /* Research */
-  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .project { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
-  .project .icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal-ink); margin-bottom: 18px; }
-  .project .icon svg { width: 22px; height: 22px; }
-  .project h3 { font-size: 19px; line-height: 1.35; margin: 0 0 10px; font-weight: 600; }
-  .project p { margin: 0 0 18px; font-size: 15.5px; }
-  .project .figure { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
-  .project .figure b { display: block; color: var(--ink); font-size: 24px; font-weight: 700; line-height: 1.2; }
-  .project .figure small { color: var(--muted); font-size: 14px; }
-  .project .more { margin-top: 14px; font-size: 15px; font-weight: 600; }
-  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; padding: 0; list-style: none; }
-  .topics li { border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 5px 13px; border-radius: 999px; font-size: 14.5px; }
+  /* Research: rows, figure first */
+  .projects { display: grid; gap: 0; }
+  .project { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 36px 0; border-top: 1px solid var(--line); }
+  .project:last-child { border-bottom: 1px solid var(--line); }
+  .project .figure b { display: block; font-family: "Spectral", serif; color: var(--fr); font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+  .project .figure small { display: block; margin-top: 8px; color: var(--muted); font-size: 14.5px; }
+  .project h3 { font-size: 25px; line-height: 1.3; margin: 0 0 10px; }
+  .project p { margin: 0 0 14px; max-width: 58ch; }
+  .project .more { font-size: 15.5px; font-weight: 600; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; padding: 0; list-style: none; }
+  .topics li { background: var(--wash); color: var(--ink); padding: 6px 14px; border-radius: 999px; font-size: 14.5px; }
 
   /* Publications */
-  .pubs { display: grid; gap: 16px; }
-  .pub { display: grid; grid-template-columns: 76px 1fr; gap: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-  .pub .year { color: var(--teal-ink); font-weight: 700; font-size: 22px; line-height: 1.2; }
-  .pub h3 { font-size: 18px; line-height: 1.45; margin: 0 0 8px; font-weight: 600; }
+  .pubs { display: grid; gap: 18px; }
+  .pub { display: grid; grid-template-columns: 80px 1fr; gap: 24px; background: var(--paper); border-radius: 16px; padding: 28px; border: 1px solid var(--line); }
+  .pub .year { font-family: "Spectral", serif; color: var(--fr); font-weight: 700; font-size: 26px; line-height: 1.1; }
+  .pub h3 { font-size: 21px; line-height: 1.4; margin: 0 0 10px; }
   .pub .by { margin: 0 0 4px; font-size: 15.5px; }
   .pub .by b { color: var(--ink); }
-  .pub .venue { margin: 0; color: var(--muted); font-size: 15px; }
-  .pub .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
-  .badge { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: var(--teal-soft); color: var(--teal-ink); }
+  .pub .venue { margin: 0; color: var(--muted); font-size: 15px; font-style: italic; }
+  .pub .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
+  .badge { font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+  .badge.press { background: var(--da-soft); color: var(--da); }
+  .badge.soon { background: var(--ar-soft); color: var(--ar); }
   .pub .row a { font-size: 15px; font-weight: 600; }
 
   /* Teaching and education */
-  .cv { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .cv h3 { font-size: 20px; margin: 0 0 18px; font-weight: 600; }
+  .cv { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .cv h3 { font-size: 24px; margin: 0 0 14px; }
   .entries { list-style: none; margin: 0; padding: 0; }
-  .entries li { padding: 16px 0; border-top: 1px solid var(--line); }
-  .entries .when { color: var(--teal-ink); font-size: 14px; font-weight: 600; }
-  .entries .what { display: block; color: var(--ink); font-weight: 600; margin-top: 2px; }
+  .entries li { padding: 18px 0; border-top: 1px solid var(--line); }
+  .entries .when { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .entries .what { display: block; color: var(--ink); font-weight: 600; font-size: 18px; margin-top: 2px; }
   .entries .where { display: block; font-size: 15.5px; }
-  .courses { margin-top: 22px; padding: 20px 22px; border-radius: 12px; background: var(--teal-soft); color: var(--ink); font-size: 15.5px; }
+  .courses { margin-top: 24px; padding: 20px 22px; border-radius: 14px; background: var(--da-soft); color: var(--ink); font-size: 15.5px; }
   .courses b { display: block; margin-bottom: 4px; }
 
   /* Contact */
-  .contact { text-align: center; }
-  .contact h2 { font-size: 32px; margin: 0 0 10px; }
-  .contact p { margin: 0 0 26px; color: var(--muted); }
+  .contact { background: var(--fez); color: #fff; text-align: center; }
+  .contact h2 { color: #fff; font-size: 40px; margin: 0 0 10px; }
+  .contact p { margin: 0 0 28px; color: rgba(255,255,255,.8); }
+  .contact p .ar { font-size: 20px; }
   .contact .btn.primary { font-size: 17px; padding: 13px 24px; }
-  .contact .socials { display: flex; justify-content: center; gap: 22px; margin-top: 26px; }
-  .contact .socials a { color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; }
-  .contact .socials a:hover { color: var(--teal-ink); }
+  .contact .socials { display: flex; justify-content: center; gap: 24px; margin-top: 28px; }
+  .contact .socials a { color: rgba(255,255,255,.8); font-size: 15px; font-weight: 500; }
+  .contact .socials a:hover { color: #fff; }
 
-  footer { background: var(--night); color: rgba(255,255,255,.6); font-size: 14px; padding: 26px 0; }
+  footer { background: var(--fez-deep); color: rgba(255,255,255,.6); font-size: 14px; padding: 24px 0; }
   footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
   /* Responsive */
-  @media (max-width: 900px) {
-    .projects { grid-template-columns: 1fr; }
-    .about, .cv { grid-template-columns: 1fr; gap: 32px; }
+  @media (max-width: 920px) {
+    .hero .wrap, .about, .cv { grid-template-columns: 1fr; gap: 40px; }
+    .project { grid-template-columns: 1fr; gap: 14px; }
   }
   @media (max-width: 720px) {
     body { font-size: 16px; }
-    .wrap { padding: 0 16px; }
+    .wrap { padding: 0 18px; }
     .nav .brand { display: none; }
     .nav .wrap { justify-content: center; }
     .nav ul { gap: 18px; }
     .nav li.opt { display: none; }
-    .hero { padding: 44px 0 56px; }
-    .hero .wrap { grid-template-columns: 1fr; gap: 24px; }
-    .portrait { justify-self: start; order: -1; }
-    .portrait img { width: 124px; height: 124px; border-width: 4px; }
+    .hero { padding: 44px 0 48px; }
     .hero .role { font-size: 18px; }
-    section.block { padding: 56px 0; }
-    .head h2, .contact h2 { font-size: 26px; }
-    .pub { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
-    .project { padding: 22px; }
+    .sample { padding: 22px 20px 18px; }
+    .text { font-size: 20px; line-height: 2.2; }
+    .tok.ar { font-size: 20px; }
+    section.block { padding: 60px 0; }
+    .head h2, .contact h2 { font-size: 30px; }
+    .about p:first-child { font-size: 18px; }
+    .news li { grid-template-columns: 1fr; gap: 2px; }
+    .pub { grid-template-columns: 1fr; gap: 6px; padding: 22px; }
+    .project .figure b { font-size: 34px; }
     .contact .btn.primary { font-size: 15px; padding: 12px 18px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tok { animation: none; opacity: 1; }
+  }
 </style>
 </head>
 <body>
@@ -210,13 +225,14 @@
 <main id="top">
 
   <section class="hero" aria-labelledby="name">
-    <div class="pattern" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <p class="place">Fez, Morocco</p>
+        <div class="who">
+          <img src="https://github.com/omariabdelilah.png?size=200" alt="Portrait of Abdelilah Omari" width="64" height="64">
+          <span>PhD researcher, L3IA Laboratory<br>Sidi Mohamed Ben Abdellah University, Fez</span>
+        </div>
         <h1 id="name">Abdelilah Omari</h1>
-        <p class="role">PhD researcher in Artificial Intelligence and Natural Language Processing</p>
-        <p class="lede">I use large language models to understand what people write in Arabic, Darija, French, and other languages, and to turn reviews, news, and posts into social and economic insight.</p>
+        <p class="role">I teach large language models to read Morocco the way Moroccans write it: in Darija, Arabic, and French, often in the same sentence.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:abdelilah.omari@usmba.ac.ma">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -227,11 +243,24 @@
           <a class="btn" href="https://www.linkedin.com/in/abdelilah-omari-ba6289149">LinkedIn</a>
         </div>
       </div>
-      <div class="portrait">
-        <img src="https://github.com/omariabdelilah.png?size=480" alt="Portrait of Abdelilah Omari" width="240" height="240">
-      </div>
+
+      <figure class="sample" aria-label="Example of a code-switched Moroccan app review, with each word tagged by language">
+        <p class="cap">The kind of text I work with, an illustrative app review</p>
+        <p class="text"><span class="tok fr">l'application</span> <span class="tok da">zwina</span> <span class="tok ar" lang="ar" dir="rtl">ولكن</span> <span class="tok da">kat9te3 bzaf</span> <span class="tok da">f</span> <span class="tok fr">le paiement</span></p>
+        <ul class="legend">
+          <li class="fr">French</li>
+          <li class="da">Darija, Latin script</li>
+          <li class="ar">Arabic script</li>
+        </ul>
+        <dl class="reading">
+          <dt>Sentiment</dt><dd>Mixed</dd>
+          <dt>Aspect</dt><dd>Payments</dd>
+          <dt>Signal</dt><dd>Reliability concern</dd>
+        </dl>
+      </figure>
     </div>
   </section>
+  <div class="band" aria-hidden="true"></div>
 
   <section class="block" id="about" aria-labelledby="h-about">
     <div class="wrap">
@@ -270,25 +299,28 @@
       </div>
       <div class="projects">
         <article class="project">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
-          <h3>Banking app reviews</h3>
-          <p>An LLM framework that reads multilingual reviews of five Moroccan banking apps and extracts sentiment, trust, risk, and economic signals.</p>
           <div class="figure"><b>35,470 reviews</b><small>81.2% accuracy, weighted F1 of 0.82</small></div>
-          <a class="more" href="#publications">See the paper</a>
+          <div>
+            <h3>Banking app reviews</h3>
+            <p>An LLM framework that reads multilingual reviews of five Moroccan banking apps and extracts sentiment, trust, risk, and economic signals.</p>
+            <a class="more" href="#publications">See the paper</a>
+          </div>
         </article>
         <article class="project">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-          <h3>Morocco in the world's news</h3>
-          <p>A zero-shot annotation pipeline that tracks how international media frame Morocco, across French, English, Spanish, and Italian headlines.</p>
           <div class="figure"><b>34,066 headlines</b><small>GDELT 2.0, 2017 to 2025</small></div>
-          <a class="more" href="https://doi.org/10.1007/978-3-032-39973-1_38">See the paper</a>
+          <div>
+            <h3>Morocco in the world's news</h3>
+            <p>A zero-shot annotation pipeline that tracks how international media frame Morocco, across French, English, Spanish, and Italian headlines.</p>
+            <a class="more" href="https://doi.org/10.1007/978-3-032-39973-1_38">See the paper</a>
+          </div>
         </article>
         <article class="project">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-          <h3>Tourism in Marrakech</h3>
-          <p>A zero-shot LLM pipeline that analyzes tourism reviews of Marrakech along several dimensions in a single inference.</p>
           <div class="figure"><b>Open code and data</b><small>Python, Jupyter</small></div>
-          <a class="more" href="https://github.com/omariabdelilah/marrakech-tourism-llm">View on GitHub</a>
+          <div>
+            <h3>Tourism in Marrakech</h3>
+            <p>A zero-shot LLM pipeline that analyzes tourism reviews of Marrakech along several dimensions in a single inference.</p>
+            <a class="more" href="https://github.com/omariabdelilah/marrakech-tourism-llm">View on GitHub</a>
+          </div>
         </article>
       </div>
       <ul class="topics" aria-label="Research topics">
@@ -313,7 +345,7 @@
             <h3>Multilingual Media Framing and Sentiment Dynamics in International Coverage of Morocco: A GDELT-Based LLM Annotation Approach</h3>
             <p class="by"><b>A. Omari</b>, I. Satauri</p>
             <p class="venue">ISIoT 2026, Springer Lecture Notes in Networks and Systems, vol. 2238</p>
-            <div class="row"><span class="badge">Conference paper, in press</span><a href="https://doi.org/10.1007/978-3-032-39973-1_38">DOI</a></div>
+            <div class="row"><span class="badge press">Conference paper, in press</span><a href="https://doi.org/10.1007/978-3-032-39973-1_38">DOI</a></div>
           </div>
         </article>
         <article class="pub">
@@ -322,7 +354,7 @@
             <h3>From User Reviews to Socioeconomic Signals: LLM-Based Multilingual Analysis of Moroccan Banking Applications</h3>
             <p class="by"><b>A. Omari</b>, I. Satauri</p>
             <p class="venue">6th International Conference on Digital Technologies and Applications (ICDTA 2026)</p>
-            <div class="row"><span class="badge">Conference paper, to appear</span></div>
+            <div class="row"><span class="badge soon">Conference paper, to appear</span></div>
           </div>
         </article>
       </div>
@@ -353,10 +385,11 @@
     </div>
   </section>
 
-  <section class="block alt contact" id="contact" aria-labelledby="h-contact">
+  <div class="band" aria-hidden="true"></div>
+  <section class="block contact" id="contact" aria-labelledby="h-contact">
     <div class="wrap">
       <h2 id="h-contact">Get in touch</h2>
-      <p>Feel free to reach out.</p>
+      <p>Write to me in English, French, or <span class="ar" lang="ar">العربية</span>.</p>
       <a class="btn primary" href="mailto:abdelilah.omari@usmba.ac.ma">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         abdelilah.omari@usmba.ac.ma
@@ -374,7 +407,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Abdelilah Omari</span>
-    <span>Last updated October 2026</span>
+    <span>Last updated December 2026</span>
   </div>
 </footer>
 
